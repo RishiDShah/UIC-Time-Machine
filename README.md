@@ -1,65 +1,68 @@
 # UIC Time Machine
 
-An interactive augmented reality (AR) application that allows users to explore how the University of Illinois Chicago campus has changed over time.
+An augmented reality (AR) app for iPhone that lets users compare how two University of Illinois Chicago campus locations looked in the past with how they look today.
 
-**Course:** CS 428 – University of Illinois Chicago  
+**Course:** CS 428, University of Illinois Chicago  
 **Team:** Rishi Shah and Antonio Angeles Franco  
 **Platform:** iOS  
-**Status:** In Development
+**Exhibition:** Hosted by UIC's Electronic Visualization Laboratory ([read the EVL news story](https://www.evl.uic.edu/news/2026/2026-12-03-3039/))
 
 ## Project Overview
 
-UIC Time Machine is an augmented reality application for iPhone that allows users to experience the history of the UIC campus through interactive 3D models.
+Archival photos show how the UIC campus has changed, but a flat photo makes it hard to understand scale, layout and how a space felt to walk through. UIC Time Machine places 3D models of each era in AR so they can be viewed from any angle and at any scale.
 
-The objective of this project is to make campus history more accessible and engaging. Instead of only viewing historical photographs, users can interact with a 3D representation of the campus, compare different time periods, and explore historical locations at life size.
+The app covers two locations:
 
-The application currently focuses on the UIC Quad, allowing users to switch between the Great Court of the 1960s and the present day campus.
+| Location | Past | Present |
+|---|---|---|
+| UIC Quad | The raised 1960s Great Court with its amphitheater and elevated walkways | The open, green quad of today |
+| CDRLC site | The parking lot that stood there before construction | The Computer Design Research and Learning Center |
 
 ## Key Features
 
-- **Tabletop Model:** Place a 3D model of the Quad on a detected surface. Users can move, resize, and rotate the model using touch gestures.
-- **Switch Eras:** Switch between the 1960s Great Court and the present day UIC Quad using animated transitions.
-- **Show Changes:** Highlight removed structures in red and newly added structures in green.
-- **Step Inside:** Expand the model to life size, allowing users to explore the campus from a first-person perspective.
-- **Information Markers:** Select buildings to view historical information and photographs.
-- **Mini-Map:** View the user's current position and direction while exploring the life-size model.
-- **Photographer's Spot:** Guide users to the original location and viewing angle of a historical photograph before displaying it over the model.
-- **Realistic AR Placement:** Use surface detection, realistic shadows, and people occlusion to blend virtual objects with the real environment.
+- **Tabletop Model:** Place a model of either site on a detected surface. Move it with a tap, resize it with a two finger pinch and rotate it with a two finger twist. Real time shadows make it sit on the table.
+- **Site Selection:** Switch between the UIC Quad and the CDRLC site. The new model takes the place, rotation and size of the old one.
+- **Era Switching:** Switch between the past and the present. Only the structures that changed sink into the ground and rise back up; buildings that exist in both eras stay still.
+- **Show Changes:** Color removed structures red and added structures green, on the table or at life size.
+- **Step Inside:** Grow the model to life size around you, with its ground aligned to the real floor, and walk through the space.
+- **Mini Map:** A top down map shows your position and heading while inside. Tap any point on the map to jump there.
+- **Information Markers:** Tap a marker above a building to open a card with its history and a photo.
+- **Photographer's Viewpoint:** At the Quad, a guide leads you to where a reference photo was taken. Stand there facing the same way and the photo fades in over the model.
+- **People Occlusion:** People walking in front of the camera appear in front of the virtual buildings.
 
 ## Project Screenshots
 
-The following screenshots were captured using Unity XR Simulation.
+The first image is rendered in Unity; the rest are screenshots from an iPhone.
 
-### 1960s Great Court
+### The Four 3D Models
 
-![1960s Great Court](screenshots/great%20court.png)
+![The four 3D models](screenshots/models.png)
 
-Historical 3D model of the UIC campus with interactive information markers.
+The 1960s Great Court, the UIC Quad today, the CDRLC site as a parking lot, and the CDRLC today.
 
-### Present Day UIC Quad
+### Show Changes
 
-![Present Day UIC Quad](screenshots/the%20quad.png)
+![Show Changes](screenshots/show_changes.png)
 
-Present day campus model showing how the Quad has changed over time.
+Life size at the Quad: structures removed since the 1960s in red (top), and structures added since then in green (bottom).
 
-### Step Inside Mode
+### Step Inside
 
-![Step Inside Mode](screenshots/step%20inside.png)
+![Step Inside](screenshots/step_inside.png)
 
-Life size exploration of the Great Court with mini map navigation and historical photograph guidance.
+Walking through both sites at life size in each era, with the tap to jump mini map in the corner.
 
-## Development Process
+### Information Cards
 
-The project combines historical research, 3D modeling, software development, and augmented reality to create an interactive educational experience.
+![Information cards](screenshots/info_cards.png)
 
-The development process includes:
+Cards with history and photos, including an archival photo of the Great Court.
 
-1. Researching historical campus locations and photographs.
-2. Preparing 3D models representing the historical and present day campus.
-3. Developing AR surface detection and model placement.
-4. Implementing interactive controls and era switching functionality.
-5. Developing information markers, navigation tools, and historical photograph overlays.
-6. Testing the application through Unity XR Simulation and compatible iOS devices.
+### Photographer's Viewpoint
+
+![Photographer's viewpoint](screenshots/photographer_viewpoint.png)
+
+Standing where the reference photo of the Quad was taken, the photo fades in over the life size model.
 
 ## Technologies Used
 
@@ -69,81 +72,23 @@ The development process includes:
 | Unity 6 | Application and 3D environment development |
 | AR Foundation | Augmented reality functionality |
 | Apple ARKit | iOS augmented reality support |
-| Universal Render Pipeline | Rendering and visual effects |
-| Xcode | Building and deploying the iOS application |
+| Universal Render Pipeline | Rendering and shadows |
+| Python | Generating the CDRLC models |
+| Xcode | Building and deploying the iOS app |
 | Git and GitHub | Version control and collaboration |
-| XR Simulation | Testing AR functionality within Unity |
+| XR Simulation | Testing AR features in the Unity Editor |
 
-## Technical Challenges and Solutions
+## Future Improvements
 
-### Realistic Model Placement
-
-One challenge is making virtual objects appear naturally within the user's physical environment. Surface detection, realistic shadows, and people occlusion help create a more immersive experience.
-
-### Historical and Present Day Transitions
-
-Switching between two versions of the campus requires managing different 3D structures. Animated transitions and color coded highlights help users understand which buildings were removed or added.
-
-### Historical Photograph Alignment
-
-Aligning historical photographs with the virtual environment requires matching the original position and viewing direction. The Photographer's Spot feature guides users toward the correct location and orientation.
-
-### AR Testing
-
-Testing augmented reality features can require access to a compatible mobile device. Unity XR Simulation allows developers to test placement, movement, rotation, and navigation directly within the Unity Editor.
-
-## Requirements
-
-- Unity 6000.6.5f1 (Unity 6)
-- Universal Render Pipeline
-- AR Foundation 6.7
-- Apple ARKit XR Plug-in 6.7
-- Mac with Xcode
-- ARKit-compatible iPhone
-- iPhone with an A12 chip or newer for people occlusion
-
-## Getting Started
-
-1. Clone the repository.
-2. Open the project in Unity Hub using Unity 6000.6.5f1.
-3. Open `Assets/Scenes/ChicagoTimeMachine_AR.unity`.
-4. Navigate to **File > Build Profiles**.
-5. Select iOS and switch to the platform.
-6. Build the project and open it in Xcode.
-7. Configure signing and run the application on a connected iPhone.
-
-## Testing in Unity
-
-The application can also be tested without an iPhone using XR Simulation.
-
-Enable XR Simulation under **Project Settings > XR Plug-in Management**, import a simulation environment, and press Play.
-
-### Editor Controls
-
-| Control | Action |
-|---|---|
-| Right mouse + WASD | Move and look around |
-| Left click | Place or move the model |
-| Scroll | Resize the model |
-| Shift + scroll | Rotate the model |
-| P | Print the current position for photograph alignment |
-
-XR Simulation settings and environments are intended for local testing and should not be committed.
-
-## Results and Future Improvements
-
-The current version of UIC Time Machine allows users to explore the UIC Quad through historical and present day 3D models. The application combines augmented reality, interactive navigation, historical photographs, and educational information into a single experience.
-
-Future development includes expanding the application to additional campus locations.
-
-| Location | Status |
-|---|---|
-| UIC Quad / Great Court | Implemented |
-| Computer Design Research and Learning Center (CDRLC) | Planned |
+- Anchor the life size models to their real locations, so the past can be seen overlaid on the real campus
+- Add more campus locations and eras
+- Match the virtual lighting to the real room with ARKit light estimation
+- Add audio narration to the information cards
 
 ## Credits
 
 - **Developers:** Rishi Shah and Antonio Angeles Franco
-- **Historical Photographs:** UIC Archives
-- **3D Models:** Credit pending
+- **UIC Quad 3D models:** Aaqel Shaik Abdul Mazeed
+- **CDRLC 3D models:** Rishi Shah and Antonio Angeles Franco
+- **Historical photographs:** UIC Archives
 - **University:** University of Illinois Chicago
